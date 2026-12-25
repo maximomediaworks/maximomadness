@@ -29,6 +29,7 @@ p{margin:0 0 clamp(8px,1.4vh,14px);font-size:clamp(20px,min(5.6vw,3.4vh),30px);c
 video{display:block;width:100%;height:100%;object-fit:cover}
 #go{position:absolute;inset:0;width:100%;border:0;padding:0;background:linear-gradient(rgba(8,14,34,0) 62%,rgba(8,14,34,.5));cursor:pointer;color:#fff;font:inherit;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5%}
 #go[hidden]{display:none}
+#go.end{padding-bottom:23.5%;background:none}#go.end b{font-size:16px;gap:8px;padding:4px 14px 4px 5px}#go.end i{width:26px;height:26px}#go.end i:after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px;margin-left:3px}
 #go b{display:flex;align-items:center;gap:12px;font-weight:400;white-space:nowrap;font-size:clamp(18px,3.2vh,27px);padding:7px 22px 7px 8px;border-radius:99px;background:#c3172a;border:3px solid #fff;box-shadow:0 6px 24px rgba(0,0,0,.55);animation:b 1.6s ease-in-out infinite}
 #go i{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
 #go i:after{content:"";margin-left:5px;border-left:17px solid #c3172a;border-top:11px solid transparent;border-bottom:11px solid transparent}
@@ -53,8 +54,8 @@ video{display:block;width:100%;height:100%;object-fit:cover}
 <script>
 (()=>{
  const v=document.getElementById('v'),go=document.getElementById('go'),t=document.getElementById('t');
- go.onclick=()=>{v.muted=false;const p=v.play();go.hidden=true;v.controls=true;if(p&&p.catch)p.catch(()=>{go.hidden=false})};
- v.addEventListener('ended',()=>{party();v.controls=false;t.textContent='Play it again';go.hidden=false});
+ let done=0;go.onclick=()=>{v.muted=false;if(done){done=0;v.currentTime=0;go.classList.remove('end')}const p=v.play();go.hidden=true;v.controls=true;if(p&&p.catch)p.catch(()=>{go.hidden=false})};
+ v.addEventListener('ended',()=>{party();v.controls=false;done=1;v.currentTime=40.4;go.classList.add('end');t.textContent='Play it again';go.hidden=false});
  const B=document.getElementById('back'),S=document.getElementById('snow'),b=B.getContext('2d'),s=S.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let W,H,D,still,cap,capW=0,bulbs=[],fl=[],conf=[],seed=7,moon=[0,0,0],team;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const C=['#ff4a4a','#ffc64a','#4fd36b','#58a8ff','#ff8ad0'];
