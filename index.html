@@ -59,6 +59,8 @@ video{display:block;width:100%;height:100%;object-fit:cover}
  let done=0;go.onclick=()=>{v.muted=false;if(done){done=0;v.currentTime=0;go.classList.remove('end')}const p=v.play();go.hidden=true;v.controls=true;if(p&&p.catch)p.catch(()=>{go.hidden=false})};
  v.addEventListener('ended',()=>{party();v.controls=false;done=1;v.currentTime=40.4;go.classList.add('end');t.textContent='Play it again';go.hidden=false});
  const B=document.getElementById('back'),S=document.getElementById('snow'),b=B.getContext('2d'),s=S.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let stuck=0,was=-1,tries=0; // if the picture sticks while there is film ready to show, give it a nudge
+ setInterval(()=>{if(v.paused||v.ended||v.seeking||document.hidden){stuck=0;was=-1;return}const n=v.currentTime;let ahead=0;for(let i=0;i<v.buffered.length;i++)if(v.buffered.start(i)<=n+.1&&v.buffered.end(i)>n)ahead=v.buffered.end(i)-n;if(n===was&&ahead>.6){if(++stuck%3===0&&tries++<8){if(tries%2){v.pause();const p=v.play();if(p&&p.catch)p.catch(()=>{go.hidden=false})}else v.currentTime=n+.05}}else{stuck=0;if(n>was+.5)tries=Math.max(0,tries-.1)}was=n},600);
  let W,H,D,still,cap,capW=0,bulbs=[],fl=[],conf=[],seed=7,moon=[0,0,0],team;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const C=['#ff4a4a','#ffc64a','#4fd36b','#58a8ff','#ff8ad0'];
  // one small brush of pine needles
@@ -148,7 +150,7 @@ video{display:block;width:100%;height:100%;object-fit:cover}
  if(!calm){let gap=50,slow=0,last=0;
   const k=()=>{const n=performance.now();if(!busy()&&!document.hidden&&gap<900){ // a tired computer gets a calmer sky by itself
      if(last&&n-last>gap*2.6&&n-last<4000){if(++slow>6){slow=0;gap*=2;if(gap>=400){gap=1e3;s.clearRect(0,0,W,H)}}}else if(slow)slow-=.25;last=n;if(gap<900)draw(n)}else last=0;setTimeout(()=>requestAnimationFrame(k),gap)};requestAnimationFrame(k);
-  setInterval(()=>{if(!document.hidden)flip()},480)}
+  setInterval(()=>{if(!document.hidden&&!stuck)flip()},busy()?700:480)}
 })();
 </script>
 </body>
