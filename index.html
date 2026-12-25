@@ -2,40 +2,94 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maximo Madness</title>
-<meta name="description" content="Maximo Madness. Something is brewing.">
-<meta property="og:title" content="Maximo Madness">
-<meta property="og:description" content="Something is brewing.">
-<meta property="og:image" content="https://maximomadness.com/last.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Merry Christmas!</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="From our pack to yours.">
+<meta property="og:title" content="Merry Christmas!">
+<meta property="og:description" content="From our pack to yours. Tap to play, sound on!">
+<meta property="og:image" content="https://maximomadness.com/christmas-card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://maximomadness.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1630">
 <style>
-  html,body{margin:0;height:100%;background:#02040a;overflow:hidden}
-  video,.still{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;background:#02040a}
-  .still{display:none}
-  .end{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,0) 70%)}
-  .end.on{opacity:1}
-  .end div{text-align:center;color:#F4EADB;font-family:Georgia,"Times New Roman",serif;text-shadow:0 2px 18px rgba(0,0,0,.9);padding:16px}
-  .end h1{margin:0;font-weight:400;font-size:clamp(34px,8vw,84px);letter-spacing:.06em}
-  .end h1 span{display:inline-block;transform:rotate(-5deg)}
-  .end p{margin:14px 0 0;font-size:clamp(14px,3.2vw,19px);letter-spacing:.22em;text-transform:uppercase;color:#E2D3BC}
-  .end button,.go{pointer-events:auto;margin-top:26px;background:rgba(0,0,0,.4);color:#F4EADB;border:1px solid rgba(244,234,219,.6);border-radius:999px;padding:10px 22px;font:15px Georgia,serif;letter-spacing:.12em;cursor:pointer}
-  .end button:hover,.go:hover{background:rgba(244,234,219,.15)}
-  .go{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;display:none}
+@font-face{font-family:Lob;src:url(lobster.woff) format("woff");font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0b1630}
+body{min-height:100vh;min-height:100svh;overflow-x:hidden;color:#fff;font-family:Lob,Georgia,serif;background:linear-gradient(#0a1229 0,#15295a 48%,#4a4d84 78%,#c48a94 100%) fixed}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#back{z-index:0}#snow{z-index:4}
+main{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(80px,11vh,118px) 16px 20px;gap:clamp(6px,1.1vh,12px)}
+h1{margin:0;font-weight:400;line-height:1.1;font-size:clamp(42px,min(12vw,8.5vh),88px);text-align:center;color:#fff;text-shadow:0 0 22px rgba(255,205,120,.55),0 3px 10px rgba(0,0,0,.6)}
+p{margin:0;font-size:clamp(20px,min(5.6vw,3.4vh),30px);color:#ffe9c4;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.frame{position:relative;padding:12px;border-radius:26px;background:repeating-linear-gradient(45deg,#c3172a 0 16px,#fff 16px 32px);box-shadow:0 0 0 3px #7e0d1a,0 0 60px rgba(255,190,90,.45),0 18px 44px rgba(0,0,0,.6)}
+.in{position:relative;border-radius:16px;overflow:hidden;background:#0b1630;height:min(62vh,calc((100vw - 60px)*16/9));height:min(62svh,calc((100vw - 60px)*16/9));aspect-ratio:9/16}
+video{display:block;width:100%;height:100%;object-fit:cover}
+#go{position:absolute;inset:0;width:100%;border:0;padding:0;background:linear-gradient(rgba(8,14,34,0) 62%,rgba(8,14,34,.5));cursor:pointer;color:#fff;font:inherit;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5%}
+#go[hidden]{display:none}
+#go b{display:flex;align-items:center;gap:12px;font-weight:400;white-space:nowrap;font-size:clamp(18px,3.2vh,27px);padding:7px 22px 7px 8px;border-radius:99px;background:#c3172a;border:3px solid #fff;box-shadow:0 6px 24px rgba(0,0,0,.55);animation:b 1.6s ease-in-out infinite}
+#go i{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+#go i:after{content:"";margin-left:5px;border-left:17px solid #c3172a;border-top:11px solid transparent;border-bottom:11px solid transparent}
+#go:focus-visible b{outline:4px solid #ffd98a;outline-offset:4px}
+@keyframes b{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#go b{animation:none}}
 </style>
 </head>
 <body>
-<video id="v" src="maximo-madness.mp4" poster="" muted playsinline autoplay preload="auto" aria-label="An old cowboy rides a rocket up from Earth, roars past and leaves a storm of dollar bills"></video>
-<img class="still" id="still" src="last.jpg" alt="">
-<button class="go" id="go" type="button">Launch</button>
-<div class="end" id="end"><div><h1>Maximo Mad<span>n</span>ess</h1><p>Something is brewing</p><button id="again" type="button">Fly again</button></div></div>
+<canvas id="back" aria-hidden="true"></canvas>
+<main>
+  <h1>Merry Christmas!</h1>
+  <p>From our pack to yours</p>
+  <div class="frame"><div class="in">
+    <video id="v" src="puppy-bell-choir.mp4" poster="cover.jpg" playsinline preload="metadata" aria-label="Four puppies play Jingle Bells while Max shakes his head"></video>
+    <button id="go" type="button"><b><i></i><span id="t">Tap to play</span></b></button>
+  </div></div>
+</main>
+<canvas id="snow" aria-hidden="true"></canvas>
 <script>
 (()=>{
-  const v=document.getElementById('v'), end=document.getElementById('end'), go=document.getElementById('go');
-  const play=()=>{end.classList.remove('on'); go.style.display='none'; v.currentTime=0; const p=v.play(); if(p&&p.catch) p.catch(()=>{go.style.display='block'})};
-  v.addEventListener('ended',()=>end.classList.add('on'));
-  document.getElementById('again').onclick=play; go.onclick=play;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay'); v.pause(); v.style.display='none'; document.getElementById('still').style.display='block'; end.classList.add('on'); return}
-  const p=v.play(); if(p&&p.catch) p.catch(()=>{go.style.display='block'});
+ const v=document.getElementById('v'),go=document.getElementById('go'),t=document.getElementById('t');
+ go.onclick=()=>{v.muted=false;const p=v.play();go.hidden=true;v.controls=true;if(p&&p.catch)p.catch(()=>{go.hidden=false})};
+ v.addEventListener('ended',()=>{v.controls=false;t.textContent='Play it again';go.hidden=false});
+ const B=document.getElementById('back'),S=document.getElementById('snow'),b=B.getContext('2d'),s=S.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let W,H,D,still,bulbs=[],fl=[],seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const C=['#ff4a4a','#ffc64a','#4fd36b','#58a8ff','#ff8ad0'];
+ // one small brush of pine needles
+ const pine=(g,x,y,n,L)=>{for(let i=0;i<n;i++){const a=r()*6.283,l=L*(.5+r()*.6);g.strokeStyle=['#0f3d22','#17552f','#1f6b3a','#2d8049'][r()*4|0];g.lineWidth=1.3+r()*1.2;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}};
+ const bow=(g,x,y,k)=>{g.save();g.translate(x,y);g.scale(k,k);const R=g.createLinearGradient(0,-26,0,40);R.addColorStop(0,'#e5273c');R.addColorStop(1,'#99101f');g.fillStyle=R;
+  for(const d of[-1,1]){g.beginPath();g.moveTo(0,4);g.quadraticCurveTo(d*14,30,d*22,62);g.lineTo(d*30,50);g.lineTo(d*40,58);g.quadraticCurveTo(d*26,24,0,0);g.fill();g.beginPath();g.moveTo(0,0);g.bezierCurveTo(d*20,-36,d*62,-32,d*54,2);g.bezierCurveTo(d*50,26,d*18,18,0,0);g.fill()}
+  g.fillStyle='#b81528';g.beginPath();g.ellipse(0,0,10,12,0,0,7);g.fill();g.restore()};
+ const tree=(g,x,y,h)=>{g.fillStyle='#4b2f1f';g.fillRect(x-h*.03,y-h*.1,h*.06,h*.12);
+  g.fillStyle='#0a2a18';for(let k=0;k<6;k++){const q=(k+1)/6,Y=y-h*.08-h*.9*(1-q),w=h*.31*q;g.beginPath();g.moveTo(x,Y-h*.24);g.lineTo(x+w*.86,Y);g.lineTo(x-w*.86,Y);g.fill()}
+  for(let i=0;i<Math.round(h*4.6);i++){const u=Math.sqrt(r()),Y=y-h*.08-h*.9*(1-u),w=h*.33*u*(.72+.28*((u*6)%1)),X=x+(r()*2-1)*w;g.strokeStyle=['#0d331f','#14472a','#1c5c36'][r()*3|0];g.lineWidth=1.6;g.beginPath();g.moveTo(X,Y);g.lineTo(X+(X-x)*.16+(r()-.5)*6,Y+8+r()*8);g.stroke();if(r()<.05){g.strokeStyle='rgba(235,242,255,.85)';g.lineWidth=2.4;g.stroke()}}
+  for(let i=0;i<h/9;i++){const u=.12+.88*Math.sqrt(r());bulbs.push([x+(r()*2-1)*h*.27*u,y-h*.08-h*.9*(1-u),2.2+h/260,C[r()*5|0],r()*6.3])}
+  g.fillStyle='#ffdc7a';g.shadowColor='#ffd060';g.shadowBlur=24;g.beginPath();for(let i=0;i<10;i++){const a=-1.571+i*.6283,q=(i%2?.022:.052)*h;g.lineTo(x+Math.cos(a)*q,y-h*.99+Math.sin(a)*q)}g.fill();g.shadowBlur=0};
+ const gift=(g,x,y,w,h,c,d)=>{g.fillStyle=c;g.fillRect(x,y-h,w,h);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(x+w*.7,y-h,w*.3,h);g.fillStyle=d;g.fillRect(x+w*.42,y-h,w*.16,h);g.fillStyle=c;g.fillRect(x-3,y-h-6,w+6,12);g.fillStyle=d;g.fillRect(x+w*.42,y-h-6,w*.16,12);g.strokeStyle=d;g.lineWidth=5;for(const k of[-1,1]){g.beginPath();g.ellipse(x+w/2+k*w*.13,y-h-14,w*.13,8,k*.4,0,7);g.stroke()}};
+ function lay(){
+  D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;for(const c of[B,S]){c.width=W*D;c.height=H*D}
+  seed=7;bulbs=[];still=document.createElement('canvas');still.width=W*D;still.height=H*D;const g=still.getContext('2d');g.scale(D,D);g.lineCap='round';
+  for(let i=0;i<W*H/6500;i++){g.fillStyle='rgba(255,255,255,'+(.25+r()*.6)+')';g.fillRect(r()*W,r()*H*.6,1.4,1.4)}
+  const hill=(y,a,c,p)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+8;x+=8)g.lineTo(x,y+Math.sin(x/W*5+p)*a);g.lineTo(W,H);g.fill()};
+  hill(H*.86,H*.018,'#8f9fd0',1);
+  const big=W>760,T=big?Math.min(H*.66,W*.36):H*.3;
+  if(big){tree(g,W*.27-T*.14,H*.9,T*.72);tree(g,W*.73+T*.14,H*.9,T*.72);tree(g,W*.115,H*.95,T);tree(g,W*.885,H*.95,T)}
+  else{tree(g,W*.07,H*.93,T);tree(g,W*.93,H*.93,T)}
+  hill(H*.93,H*.012,'#dfe7fb',3);
+  if(big){const k=Math.min(1.15,H/800);[[.17,86,64,'#c3172a','#ffd98a'],[.225,58,88,'#1f6b3a','#fff'],[.735,74,78,'#2b5fae','#fff'],[.79,92,56,'#c3172a','#fff']].forEach(q=>gift(g,W*q[0],H*.975,q[1]*k,q[2]*k,q[3],q[4]))}
+  else{gift(g,W*.03,H*.985,40,34,'#c3172a','#ffd98a');gift(g,W*.97-40,H*.985,40,38,'#2b5fae','#fff')}
+  // the garland across the top
+  const n=big?4:2,d=big?56:44,y0=8,L=big?30:24,G=i=>{const u=(i*n)%1;return y0+Math.sin(u*Math.PI)*d};
+  for(let x=-10;x<W+10;x+=5)pine(g,x,G(Math.min(.9999,Math.max(0,x/W))),6,L);
+  for(let x=14;x<W;x+=big?46:36)bulbs.push([x,G(x/W)+6+(r()-.3)*12,big?7:6,C[(x/ (big?46:36)|0)%5],r()*6.3]);
+  for(let i=0;i<=n;i++)bow(g,W*i/n,y0+10,big?.95:.72);
+  fl=[];for(let i=0;i<Math.min(150,W*H/7000);i++)fl.push([r()*W,r()*H,1+r()*r()*4,r()*6.3])}
+ function draw(ms){const t=ms/1000;b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,B.width,B.height);b.drawImage(still,0,0);b.setTransform(D,0,0,D,0,0);
+  for(const[x,y,q,c,p]of bulbs){const a=calm?1:.55+.45*Math.sin(t*2.1+p);b.globalAlpha=.30*a;b.fillStyle=c;b.beginPath();b.arc(x,y,q*2.7,0,7);b.fill();b.globalAlpha=.45+.55*a;b.beginPath();b.arc(x,y,q,0,7);b.fill();b.globalAlpha=.8*a;b.fillStyle='#fff';b.beginPath();b.arc(x-q*.3,y-q*.3,q*.32,0,7);b.fill()}b.globalAlpha=1;
+  s.setTransform(D,0,0,D,0,0);s.clearRect(0,0,W,H);const f=document.querySelector('.in').getBoundingClientRect();s.fillStyle='rgba(255,255,255,.85)';
+  for(const[x,y,q,p]of fl){const X=(x+Math.sin(t*.8+p)*18+W)%W,Y=calm?y:(y+t*(16+q*13))%(H+10)-5;if(X>f.left&&X<f.right&&Y>f.top&&Y<f.bottom)continue;s.beginPath();s.arc(X,Y,q*.8,0,7);s.fill()}}
+ lay();let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0||Math.abs(innerHeight-H)>140){w0=innerWidth;lay();if(calm)draw(0)}});
+ if(calm)draw(0);else{let last=0;const k=m=>{if(m-last>32){last=m;draw(m)}requestAnimationFrame(k)};requestAnimationFrame(k)}
 })();
 </script>
 </body>
