@@ -20,9 +20,11 @@ html,body{margin:0;min-height:100%;background:#0b1630}
 body{min-height:100vh;min-height:100svh;overflow-x:hidden;color:#fff;font-family:Lob,Georgia,serif;background:linear-gradient(#070d22 0,#12275a 45%,#41509a 74%,#b98aa6 100%) fixed}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #back{z-index:0}#snow{z-index:4}
+.frame canvas.lt{position:absolute;inset:auto;left:-16px;top:-16px;width:auto;height:auto;z-index:0}
+.frame .in{z-index:1}
+.playing #snow{display:none}
 main{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(98px,13vh,122px) 16px 22px;gap:clamp(6px,1.1vh,12px)}
-h1{margin:0;font-weight:400;line-height:1.2;padding:0 .12em;font-size:clamp(42px,min(12vw,8.5vh),88px);text-align:center;color:#ffe9b8;background:linear-gradient(100deg,#ffd98a 0,#fff6df 30%,#ffd27a 50%,#fff8e6 70%,#ffd98a 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 5px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(255,196,96,.45));animation:sh 7s ease-in-out infinite alternate}
-@keyframes sh{to{background-position:100% 0}}
+h1{margin:0;font-weight:400;line-height:1.2;padding:0 .12em;font-size:clamp(42px,min(12vw,8.5vh),88px);text-align:center;color:#ffe9b8;background:linear-gradient(100deg,#ffd98a 0,#fff6df 30%,#ffd27a 50%,#fff8e6 70%,#ffd98a 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 5px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(255,196,96,.45))}
 p{margin:0 0 clamp(8px,1.4vh,14px);font-size:clamp(20px,min(5.6vw,3.4vh),30px);color:#ffe9c4;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.7)}
 .frame{position:relative;padding:12px;border-radius:26px;background:repeating-linear-gradient(45deg,#c3172a 0 16px,#fff 16px 32px);box-shadow:0 0 0 3px #7e0d1a,0 0 80px rgba(255,190,90,.6),0 18px 44px rgba(0,0,0,.6)}
 .in{position:relative;border-radius:16px;overflow:hidden;background:#0b1630;height:min(58vh,calc((100vw - 60px)*16/9));height:min(58svh,calc((100vw - 60px)*16/9));aspect-ratio:9/16}
@@ -35,7 +37,7 @@ video{display:block;width:100%;height:100%;object-fit:cover}
 #go i:after{content:"";margin-left:5px;border-left:17px solid #c3172a;border-top:11px solid transparent;border-bottom:11px solid transparent}
 #go:focus-visible b{outline:4px solid #ffd98a;outline-offset:4px}
 @keyframes b{50%{transform:scale(1.07)}}
-@media (prefers-reduced-motion:reduce){#go b,h1{animation:none}}
+@media (prefers-reduced-motion:reduce){#go b{animation:none}}
 @media (max-height:480px) and (orientation:landscape){main{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;padding:34px 16px 12px}h1{font-size:40px;order:1}.frame{order:2}p{order:3;margin:0;font-size:24px}.in{height:74vh;height:74svh}#go b{font-size:15px;gap:7px;padding:4px 12px 4px 5px}#go i{width:26px;height:26px}#go i:after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px;margin-left:3px}}
 @media (max-width:370px){#go b{font-size:17px;padding:5px 14px 5px 6px}#go i{width:32px;height:32px}}
 </style>
@@ -45,8 +47,8 @@ video{display:block;width:100%;height:100%;object-fit:cover}
 <main>
   <h1>Merry Christmas!</h1>
   <p>From our pack to yours</p>
-  <div class="frame"><div class="in">
-    <video id="v" src="puppy-bell-choir.mp4" poster="cover.jpg" playsinline preload="metadata" aria-label="Four puppies play Jingle Bells while Max shakes his head"></video>
+  <div class="frame"><canvas class="lt" id="l0" aria-hidden="true"></canvas><canvas class="lt" id="l1" aria-hidden="true"></canvas><canvas class="lt" id="cap" aria-hidden="true"></canvas><div class="in">
+    <video id="v" src="christmas.mp4" poster="cover.jpg" playsinline preload="metadata" aria-label="Four puppies play Jingle Bells while Max shakes his head"></video>
     <button id="go" type="button"><b><i></i><span id="t">Tap to play</span></b></button>
   </div></div>
 </main>
@@ -98,7 +100,7 @@ video{display:block;width:100%;height:100%;object-fit:cover}
  function party(){if(calm)return;const f=document.querySelector('.frame').getBoundingClientRect();for(let i=0;i<170;i++){const L=i%2,a=(L?-1.05:-2.09)+(r()-.5)*1.1,p=260+r()*560;conf.push({x:L?f.right:f.left,y:f.top+f.height*.55,vx:Math.cos(a)*p*.75,vy:Math.sin(a)*p,c:['#ffd98a','#fff3cf','#ff4a4a','#4fd36b','#ffc64a'][i%5],q:3+r()*5,s:i%3,a:r()*6,w:(r()-.5)*9,t:0})}}
  const gift=(g,x,y,w,h,c,d)=>{g.fillStyle=c;g.fillRect(x,y-h,w,h);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(x+w*.7,y-h,w*.3,h);g.fillStyle=d;g.fillRect(x+w*.42,y-h,w*.16,h);g.fillStyle=c;g.fillRect(x-3,y-h-6,w+6,12);g.fillStyle=d;g.fillRect(x+w*.42,y-h-6,w*.16,12);g.strokeStyle=d;g.lineWidth=5;for(const k of[-1,1]){g.beginPath();g.ellipse(x+w/2+k*w*.13,y-h-14,w*.13,8,k*.4,0,7);g.stroke()}};
  function lay(){
-  D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;for(const c of[B,S]){c.width=W*D;c.height=H*D}
+  D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;if(W*H*D*D>4e6)D=Math.max(1,Math.sqrt(4e6/(W*H)));B.width=W*D;B.height=H*D;
   seed=7;bulbs=[];still=document.createElement('canvas');still.width=W*D;still.height=H*D;const g=still.getContext('2d');g.scale(D,D);g.lineCap='round';
   for(let i=0;i<W*H/6500;i++){g.fillStyle='rgba(255,255,255,'+(.25+r()*.6)+')';g.fillRect(r()*W,r()*H*.6,1.4,1.4)}
   const hill=(y,a,c,p)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+8;x+=8)g.lineTo(x,y+Math.sin(x/W*5+p)*a);g.lineTo(W,H);g.fill()};
@@ -119,20 +121,34 @@ video{display:block;width:100%;height:100%;object-fit:cover}
   for(let x=14;x<W;x+=big?46:36)bulbs.push([x,G(x/W)+6+(r()-.3)*12,big?7:6,C[(x/ (big?46:36)|0)%5],r()*6.3]);
   for(let i=0;i<=n;i++)bow(g,W*i/n,y0+10,big?.95:.72);
   capW=0;fl=[];for(let i=0;i<Math.min(150,W*H/7000);i++)fl.push([r()*W,r()*H,1+r()*r()*4,r()*6.3])}
- function draw(ms){const t=ms/1000;b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,B.width,B.height);b.drawImage(still,0,0);b.setTransform(D,0,0,D,0,0);
-  for(const[x,y,q,c,p]of bulbs){const a=calm?1:.55+.45*Math.sin(t*2.1+p);b.globalAlpha=.30*a;b.fillStyle=c;b.beginPath();b.arc(x,y,q*2.7,0,7);b.fill();b.globalAlpha=.45+.55*a;b.beginPath();b.arc(x,y,q,0,7);b.fill();b.globalAlpha=.8*a;b.fillStyle='#fff';b.beginPath();b.arc(x-q*.3,y-q*.3,q*.32,0,7);b.fill()}b.globalAlpha=1;
-  if(!calm){const big=W>1000,S2=big?Math.min(1.1,W/1500)*330:W>600?230:166,T=(t+4)%(big?26:20)/(big?15:11);if(T<1){P=q=>big?H*(.265+.09*Math.cos((q-.5)*10.05)):90-Math.sin(q*3.1416)*9,X=-S2+(W+S2*1.2)*T,Y=P(T)-(big?S2*.1:0)+Math.sin(t*2.2)*2,im=team[(t*5|0)%2];
-    for(let i=0;i<34;i++){const q=i/34,x=X+S2*.05-q*S2*1.1,y=P(T-q*S2*.95/(W+S2*1.2))-(big?S2*.1:0)+S2*.09+Math.sin(i*2.4+t*3)*(2+q*S2*.045);b.globalAlpha=(1-q)*(.45+.55*Math.sin(t*9+i*1.7)**2);b.fillStyle=i%3?'#ffd98a':'#fff';b.beginPath();b.arc(x,y,(1-q)*(big?2.4:1.6)+.4,0,7);b.fill()}
-    b.globalAlpha=1;b.save();b.translate(X+S2/2,Y+S2*.1);b.rotate(Math.atan2(P(T+.02)-P(T-.02),(W+S2*1.2)*.04)*.8);b.drawImage(im,-S2/2,-S2*.1,S2,S2*150/760);b.restore()}}
-  s.setTransform(D,0,0,D,0,0);s.clearRect(0,0,W,H);const f=document.querySelector('.in').getBoundingClientRect();s.fillStyle='rgba(255,255,255,.85)';
-  for(const[x,y,q,p]of fl){const X=(x+Math.sin(t*.8+p)*18+W)%W,Y=calm?y:(y+t*(16+q*13))%(H+10)-5;if(X>f.left&&X<f.right&&Y>f.top&&Y<f.bottom)continue;s.beginPath();s.arc(X,Y,q*.8,0,7);s.fill()}
-  // bulbs run around the frame, and dance while the music plays
-  const F=document.querySelector('.frame').getBoundingClientRect(),fw=F.width,fh=F.height,R=24,per=2*(fw+fh-4*R)+6.2832*R,n=Math.round(per/27/5)*5,on=!v.paused&&!v.ended,at=d=>{let e=d;const A=fw-2*R,Z=fh-2*R,K=1.5708*R,arc=(cx,cy,a0,q)=>[cx+Math.cos(a0+q/R)*R,cy+Math.sin(a0+q/R)*R];if(e<A)return[F.left+R+e,F.top];e-=A;if(e<K)return arc(F.right-R,F.top+R,-1.5708,e);e-=K;if(e<Z)return[F.right,F.top+R+e];e-=Z;if(e<K)return arc(F.right-R,F.bottom-R,0,e);e-=K;if(e<A)return[F.right-R-e,F.bottom];e-=A;if(e<K)return arc(F.left+R,F.bottom-R,1.5708,e);e-=K;if(e<Z)return[F.left,F.bottom-R-e];e-=Z;return arc(F.left+R,F.top+R,3.1416,e)};
-  for(let i=0;i<n;i++){const[x,y]=at(per*i/n),c=C[i%5],a=calm?1:on?((i+(t*7|0))%5<2?1:.28):.45+.55*Math.sin(t*2.4-i*.9)**2;s.globalAlpha=.32*a;s.fillStyle=c;s.beginPath();s.arc(x,y,12,0,7);s.fill();s.globalAlpha=.5+.5*a;s.beginPath();s.arc(x,y,5,0,7);s.fill();s.globalAlpha=.9*a;s.fillStyle='#fff';s.beginPath();s.arc(x-1.5,y-1.5,1.7,0,7);s.fill()}
-  s.globalAlpha=1;if(capW!==Math.round(fw)){capW=Math.round(fw);cap=mkCap(capW)}s.drawImage(cap,F.left-14,F.top-13,fw+28,30);
-  if(conf.length){const d=Math.min(.05,Math.max(0,t-(draw.t||t)));for(const o of conf){o.t+=d;o.vy+=430*d;o.vx*=1-.7*d;o.x+=o.vx*d;o.y+=o.vy*d;o.a+=o.w*d;s.save();s.translate(o.x,o.y);s.rotate(o.a);s.globalAlpha=Math.max(0,Math.min(1,(4.2-o.t)));s.fillStyle=o.c;if(o.s){s.beginPath();for(let i=0;i<10;i++){const e=i*.6283,q=o.q*(i%2?.45:1.1);s.lineTo(Math.cos(e)*q,Math.sin(e)*q)}s.fill()}else s.fillRect(-o.q*.7,-o.q*.35,o.q*1.4,o.q*.7);s.restore()}conf=conf.filter(o=>o.t<4.2&&o.y<H+20)}draw.t=t}
- lay();let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0||Math.abs(innerHeight-H)>140){w0=innerWidth;lay();if(calm)draw(0)}});
- if(calm)draw(0);else{let last=0;const k=m=>{if(m-last>32){last=m;draw(m)}requestAnimationFrame(k)};requestAnimationFrame(k)}
+ const ring=()=>{ // the lights around the frame: two ready-made pictures, swapped to twinkle
+  const F=document.querySelector('.frame'),fw=F.offsetWidth,fh=F.offsetHeight,R=24,per=2*(fw+fh-4*R)+6.2832*R,n=Math.round(per/27/10)*10,A=fw-2*R,Z=fh-2*R,K=1.5708*R;
+  const at=e=>{const arc=(x,y,o,q)=>[x+Math.cos(o+q/R)*R,y+Math.sin(o+q/R)*R];if(e<A)return[R+e,0];e-=A;if(e<K)return arc(fw-R,R,-1.5708,e);e-=K;if(e<Z)return[fw,R+e];e-=Z;if(e<K)return arc(fw-R,fh-R,0,e);e-=K;if(e<A)return[fw-R-e,fh];e-=A;if(e<K)return arc(R,fh-R,1.5708,e);e-=K;if(e<Z)return[0,fh-R-e];e-=Z;return arc(R,R,3.1416,e)};
+  for(const j of[0,1]){const c=document.getElementById('l'+j);c.width=(fw+32)*D;c.height=(fh+32)*D;c.style.width=fw+32+'px';c.style.height=fh+32+'px';const s=c.getContext('2d');s.scale(D,D);s.translate(16,16);
+   for(let i=0;i<n;i++){const[x,y]=at(per*i/n),a=(i+j)%2?1:.3;s.fillStyle=C[i%5];s.globalAlpha=.32*a;s.beginPath();s.arc(x,y,12,0,7);s.fill();s.globalAlpha=.5+.5*a;s.beginPath();s.arc(x,y,5,0,7);s.fill();s.globalAlpha=.9*a;s.fillStyle='#fff';s.beginPath();s.arc(x-1.5,y-1.5,1.7,0,7);s.fill()}}
+  const c=document.getElementById('cap'),m=mkCap(fw);c.width=m.width;c.height=m.height;c.style.cssText='left:-14px;top:-15px;width:'+(fw+28)+'px;height:30px';c.getContext('2d').drawImage(m,0,0);flip()};
+ let ph=0;const flip=()=>{ph^=1;l0.style.opacity=ph;l1.style.opacity=1-ph};
+ const l0=document.getElementById('l0'),l1=document.getElementById('l1');
+ // the scene itself is painted once; nothing repaints it
+ function paint(){b.setTransform(1,0,0,1,0,0);b.drawImage(still,0,0);b.setTransform(D,0,0,D,0,0);for(const[x,y,q,c,p]of bulbs){const a=.55+.45*Math.sin(p*3);b.globalAlpha=.30*a;b.fillStyle=c;b.beginPath();b.arc(x,y,q*2.7,0,7);b.fill();b.globalAlpha=.45+.55*a;b.beginPath();b.arc(x,y,q,0,7);b.fill();b.globalAlpha=.8*a;b.fillStyle='#fff';b.beginPath();b.arc(x-q*.3,y-q*.3,q*.32,0,7);b.fill()}b.globalAlpha=1;ring()}
+ let E=1; // the moving layer: snow, sleigh, a few twinkles, confetti. Small, slow, and off while the video plays
+ function draw(ms){const t=ms/1000,g=s;g.setTransform(E,0,0,E,0,0);g.clearRect(0,0,W,H);
+  if(!calm){const big=W>1000,S2=big?Math.min(1.1,W/1500)*330:W>600?230:166,T=(t+4)%(big?26:20)/(big?15:11);if(T<1){const P=q=>big?H*(.265+.09*Math.cos((q-.5)*10.05)):90-Math.sin(q*3.1416)*9,X=-S2+(W+S2*1.2)*T,Y=P(T)-(big?S2*.1:0)+Math.sin(t*2.2)*2,im=team[(t*5|0)%2];
+    const f=document.querySelector('.frame').getBoundingClientRect();g.save();g.beginPath();g.rect(0,0,W,H);g.rect(f.right+14,f.top-14,-f.width-28,f.height+28);g.clip('evenodd');
+    for(let i=0;i<24;i++){const q=i/24,x=X+S2*.05-q*S2*1.1,y=P(T-q*S2*.95/(W+S2*1.2))-(big?S2*.1:0)+S2*.09+Math.sin(i*2.4+t*3)*(2+q*S2*.045);g.globalAlpha=(1-q)*(.45+.55*Math.sin(t*9+i*1.7)**2);g.fillStyle=i%3?'#ffd98a':'#fff';g.beginPath();g.arc(x,y,(1-q)*(big?2.4:1.6)+.4,0,7);g.fill()}
+    g.globalAlpha=1;g.translate(X+S2/2,Y+S2*.1);g.rotate(Math.atan2(P(T+.02)-P(T-.02),(W+S2*1.2)*.04)*.8);g.drawImage(im,-S2/2,-S2*.1,S2,S2*150/760);g.restore()}
+   for(let i=0;i<bulbs.length;i+=5){const[x,y,q,c,p]=bulbs[i],a=Math.sin(t*2.1+p);if(a<.2)continue;g.globalAlpha=a*.55;g.fillStyle=c;g.beginPath();g.arc(x,y,q*2.4,0,7);g.fill();g.globalAlpha=a;g.fillStyle='#fff';g.beginPath();g.arc(x,y,q*.6,0,7);g.fill()}g.globalAlpha=1}
+  const f=document.querySelector('.in').getBoundingClientRect();g.fillStyle='rgba(255,255,255,.85)';g.beginPath();
+  for(const[x,y,q,p]of fl){const X=(x+Math.sin(t*.8+p)*18+W)%W,Y=calm?y:(y+t*(16+q*13))%(H+10)-5;if(X>f.left&&X<f.right&&Y>f.top&&Y<f.bottom)continue;g.moveTo(X+q*.8,Y);g.arc(X,Y,q*.8,0,6.3)}g.fill();
+  if(conf.length){const d=Math.min(.08,Math.max(0,t-(draw.t||t)));for(const o of conf){o.t+=d;o.vy+=430*d;o.vx*=1-.7*d;o.x+=o.vx*d;o.y+=o.vy*d;o.a+=o.w*d;g.save();g.translate(o.x,o.y);g.rotate(o.a);g.globalAlpha=Math.max(0,Math.min(1,4.2-o.t));g.fillStyle=o.c;if(o.s){g.beginPath();for(let i=0;i<10;i++){const e=i*.6283,q=o.q*(i%2?.45:1.1);g.lineTo(Math.cos(e)*q,Math.sin(e)*q)}g.fill()}else g.fillRect(-o.q*.7,-o.q*.35,o.q*1.4,o.q*.7);g.restore()}conf=conf.filter(o=>o.t<4.2&&o.y<H+20)}draw.t=t}
+ const size=()=>{E=Math.min(D,Math.sqrt(1.1e6/(W*H)));S.width=W*E;S.height=H*E};
+ const all=()=>{lay();size();paint();if(calm)draw(0)};all();document.fonts&&document.fonts.ready.then(ring);
+ let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0||Math.abs(innerHeight-H)>140){w0=innerWidth;all()}});
+ const busy=()=>!v.paused&&!v.ended,mark=()=>document.body.classList.toggle('playing',busy());for(const e of['play','playing','pause','ended'])v.addEventListener(e,mark);
+ if(!calm){let gap=50,slow=0,last=0;
+  const k=()=>{const n=performance.now();if(!busy()&&!document.hidden&&gap<900){ // a tired computer gets a calmer sky by itself
+     if(last&&n-last>gap*2.6&&n-last<4000){if(++slow>6){slow=0;gap*=2;if(gap>=400){gap=1e3;s.clearRect(0,0,W,H)}}}else if(slow)slow-=.25;last=n;if(gap<900)draw(n)}else last=0;setTimeout(()=>requestAnimationFrame(k),gap)};requestAnimationFrame(k);
+  setInterval(()=>{if(!document.hidden)flip()},480)}
 })();
 </script>
 </body>
